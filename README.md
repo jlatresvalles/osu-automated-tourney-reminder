@@ -25,9 +25,13 @@ registration date, team size, region, etc.), and letting me approve it before it
   skipped.
 - When registration closes, the announcement shrinks to two lines.
 
+<img src="screenshots/announcement.png" width="380" alt="An announcement for Talented Trio Triage with its format, rank range, region, registration period and tournament dates">
+
 ## Using the Bot
 
 New tournaments show up as drafts in a private channel:
+
+<img src="screenshots/draft.png" width="480" alt="A draft for Bens' Exchange Program with its details, a warning that registration looks closed, and buttons to approve, deny or edit it">
 
 | Button | What it does |
 |---|---|
