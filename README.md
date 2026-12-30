@@ -1,204 +1,84 @@
-## 🚀 Setup Guide
+# osu! Automated Tourney Reminder
 
-Follow these steps to get the bot running on your Discord server.
+A Discord bot that finds new osu!standard tournaments on the
+[osu! forum](https://osu.ppy.sh/community/forums/55), announces them in your server and pings the right rank roles.
+It uses the osu! API to read each post.
 
----
+> **This is an early version.** Every host writes their post differently, so the bot can miss or misread some details.
+> Always check the forum post before signing up.
 
-### 1️⃣ Create a Discord Bot
+## Why I Made This
 
-1. Go to the **Discord Developer Portal**
-2. Click **New Application**
-3. Give it a name (e.g., `osu! Tournament Bot`)
-4. Open the **Bot** tab
-5. Click **Add Bot** → **Confirm**
+I've been playing in osu! tournaments since 2022 and have been a big fan of finding ways to improve certain systems. There is
+already a tournament bot in the New York Discord server that does something similar, but I wanted to find small but significant
+ways of helping others find tournaments.
 
----
+So, I made a bot that does this for me by reading each new forum post, making a small draft with important details (like
+registration date, team size, region, etc.), and letting me approve it before it is released.
 
-### 2️⃣ Get Your Bot Token
+## What It Does
 
-1. In the **Bot** tab, click **Reset Token**
-2. Copy the token  
-   ⚠️ **Keep this secret — never share it**
+- It reads the rank range and only pings the roles that can join.
+- Announcements have the team size, rank range, region, registration period and tournament
+  dates, so people know if they can play before opening the post.
+- You choose your regions, and tournaments locked to other countries or languages are
+  skipped.
+- When registration closes, the announcement shrinks to two lines.
 
-Enable these **Privileged Gateway Intents**:
-- ✅ Message Content Intent
-- ✅ Server Members Intent
+## Using the Bot
 
----
+New tournaments show up as drafts in a private channel:
 
-### 3️⃣ Invite the Bot to Your Server
+| Button | What it does |
+|---|---|
+| **Approve & Send** | Announces the tournament and pings the roles |
+| **Deny** | Discards the draft |
+| **Edit Details** | Changes the name, rank range, team size, banner or extra info |
+| **Edit Region** | Changes who the tournament is for |
+| **Edit Dates** | Changes the registration and tournament dates |
 
-1. Go to **OAuth2 → URL Generator**
-2. Select **Scopes**:
-   - ✅ `bot`
-   - ✅ `applications.commands`
+The owner of the bot can also use two commands:
 
-3. Select **Bot Permissions**:
-   - ✅ Manage Roles
-   - ✅ Manage Channels
-   - ✅ Send Messages
-   - ✅ Embed Links
-   - ✅ Attach Files
-   - ✅ Mention Everyone
-   - ✅ Read Message History
-   - ✅ Use Slash Commands
+| Command | What it does |
+|---|---|
+| `!check` | Checks the forum now, and lists the tournaments it skipped for other regions |
+| `!draft <forum link>` | Makes a draft of any forum post |
 
-4. Copy the generated URL
-5. Open it in your browser
-6. Select your server and click **Authorize**
+**Notes**
+- The bot checks the forum once a day, and only drafts posts from the last 14 days.
+- Posts that only want staff are watched for up to 150 days, and get a draft once players can sign up.
+- A draft is sent by itself after 2 days if its details are clear and the post has a signup link, rules and a main sheet. The bot
+  opens the post one more time before sending it. Any other draft waits for an answer.
+- If a post doesn't mention a region, the bot assumes it's international and says so.
+- Anything the bot can't read says "Couldn't be read, check the forum post".
 
----
+## Feedback
 
-### 4️⃣ Download & Install the Bot
+If the bot misread a tournament, or you have a bug or an idea, please open an issue on this GitHub page or contact me at
+**@jstyn_** on Discord. For a misread tournament, include the link to its forum post.
 
-1. Download this repository  
-   (**Code → Download ZIP** or clone it through your terminal)
-2. Extract the files
-3. Open a terminal in the project folder
-4. Install dependencies:
+## Revisions from the Previous Iteration
 
-```
-   npm install
-   npm install dotenv
-```
+- The osu! API gives each post's real creation date, so an old post with a new reply isn't mistaken for a
+  new tournament.
+- The bot looks at the title first, then the description, and then the images if something is still missing.
+  Details from an image are marked so I can check them.
+- I looked at well-made tournament posts to decide what a good one should have, such as rules and a main sheet.
+- 70 tests check the bot against real forum titles and schedules. They run with `npm test`.
+- Requests to the osu! API are at least 1.5 seconds apart, which stays under osu!'s limit of 60 a minute. Finished posts
+  aren't requested again.
+- The bot is made to run 24/7 on a small Ubuntu server with 1 GB of memory. It restarts by itself after a crash, and sends a
+  message if it can't reach the forum.
 
-### 5️⃣ Configure Environment Variables
-1. Create a file named **.env** in the project root
-2. Add the following line:
+**Built with** JavaScript (Node.js), discord.js, the osu! API and Tesseract.
 
-```
-   DISCORD_TOKEN='your_bot_token_here'  
-```  
-   
-   An example of this would be:
+## Credits
 
-```
-   DISCORD_TOKEN='PWENzk1MDg1MDIwMTASDFA4MjcADSFNw.GSSd63.0DFD8182SR29gfj-Rf4uFFf3JszMmKFmUDh2LSus1xeE'
-```
-3. Save the file
+- **[osu!](https://osu.ppy.sh)**: the forum and the API.
+- **[discord.js](https://discord.js.org)**: the connection to Discord.
+- **[Tesseract](https://github.com/tesseract-ocr/tesseract)**: reading text in images.
 
-### 6️⃣ Start the Bot
-```
-   npm start
-```
-or
-```
-   node bot.js
-```
+Made by [jstyn](https://osu.ppy.sh/users/jstyn). This project isn't affiliated with osu!. Thanks to the New York Discord
+server for giving me this idea in the first place.
 
-If everything is configured correctly, the bot will come online and register its slash commands.
-**You would need to do this if every time to shut down the bot.**
-
-## 🎯 Typical Workflow
-
-1. **Initial Setup:**
-```
-   /setup announcement_channel:#tournaments
-```
-
-2. **Start Monitoring:**
-```
-   /autoscan start
-```
-
-3. **Review Drafts:**
-   - Check `#tournament-review` channel
-   - Click ✏️ Edit if needed
-   - Click ✅ Approve to post
-   - Click ❌ Deny to discard
-
-4. **During Quiet Periods:**
-```
-   /autoscan stop
-```
-
-5. **Quick Checks:**
-```
-   /scan
-```
-
----
-
-## 📝 Commands
-
-All commands require **Administrator** permissions unless specified.
-
-### Setup Commands
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `/setup` | Initial server setup - creates roles and channels | `/setup announcement_channel:#tournaments` |
-
-### Scanning Commands
-
-| Command | Description | When to Use |
-|---------|-------------|-------------|
-| `/scan` | **Quick Scan** - Checks for tournaments for up to 1 minute, then stops | When you want a one-time check |
-| `/autoscan start` | **Start Continuous Scanning** - Checks every 5 minutes until stopped | When you want ongoing monitoring |
-| `/autoscan stop` | **Stop Continuous Scanning** - Stops the auto-scan | When you want to pause monitoring |
-| `/autoscan status` | **Check Status** - See if auto-scan is running | To check current scanning status |
-
-### Info Commands
-
-| Command | Who Can Use | Description |
-|---------|-------------|-------------|
-| `/about` | Everyone | Learn about the bot, see commands and credits |
-
-### Legacy Commands
-
-| Command | Description |
-|---------|-------------|
-| `!check` | Manual one-time check (use `/scan` instead) |
-
----
-
-## 🔍 Scanning Modes Explained
-
-### Quick Scan (`/scan`)
-Perfect for occasional checks:
-- ✅ Runs for up to **1 minute**
-- ✅ Stops automatically when new tournaments are found
-- ✅ Stops after 1 minute if nothing found
-- ✅ Great for testing or infrequent checking
-
-**Example:**
-```
-You: /scan
-Bot: 🔍 Starting quick scan...
-     ✅ Found 3 new tournament(s)! Check #tournament-review.
-```
-
-### Continuous Scan (`/autoscan start`)
-Perfect for active tournament seasons:
-- ✅ Checks every **5 minutes** automatically
-- ✅ Runs until you manually stop it
-- ✅ Survives bot restarts (you'll need to start again)
-- ✅ Best for high-activity periods
-
-**Example:**
-```
-You: /autoscan start
-Bot: ✅ Auto-scan started!
-     🔄 The bot will now check for tournaments every 5 minutes.
-     ⏹️ Use /autoscan stop to stop scanning.
-
-You: /autoscan status
-Bot: ✅ Status: Running
-     ⏱️ Interval: Every 5 minutes
-
-You: /autoscan stop
-Bot: ⏹️ Auto-scan stopped.
-```
-
-### Which Should I Use?
-
-| Situation | Recommended Command |
-|-----------|---------------------|
-| Just finished setup | `/scan` (quick test) |
-| Tournament season starting | `/autoscan start` |
-| Checking after hearing about a new tournament | `/scan` |
-| Want 24/7 monitoring | `/autoscan start` |
-| Tournament season ended | `/autoscan stop` |
-| Not sure what's happening | `/autoscan status` |
-
----
+If you would like to talk about this project further, feel free to message me on Discord (**@jstyn_**).
