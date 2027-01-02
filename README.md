@@ -1,15 +1,13 @@
 # osu! Automated Tourney Reminder
 
-A Discord bot that finds new osu!standard tournaments on the
-[osu! forum](https://osu.ppy.sh/community/forums/55), announces them in your server and pings the right rank roles.
+A Discord bot that finds new osu!standard tournaments on the osu! forum, announces them in your server, and pings the right rank roles.
 It uses the osu! API to read each post.
 
-> **This is an early version.** Every host writes their post differently, so the bot can miss or misread some details.
-> Always check the forum post before signing up.
+> **This is an early version.** For the final version, I would like people to add this to their server and edit the specific kind of tournaments they would like to see (e.g., a Canadian Discord server would only alert players of Canadian and international tournaments. Because of this, this bot is only going to be hosted in one server.
 
 ## Why I Made This
 
-I've been playing in osu! tournaments since 2022 and have been a big fan of finding ways to improve certain systems. There is
+I have been playing in osu! tournaments since 2022 and have been a big fan of finding ways to improve certain systems. There is
 already a tournament bot in the New York Discord server that does something similar, but I wanted to find small but significant
 ways of helping others find tournaments.
 
@@ -69,12 +67,13 @@ If the bot misread a tournament, or you have a bug or an idea, please open an is
   Details from an image are marked so I can check them.
 - I looked at well-made tournament posts to decide what a good one should have, such as rules and a main sheet.
 - 70 tests check the bot against real forum titles and schedules. They run with `npm test`.
-- Requests to the osu! API are at least 1.5 seconds apart, which stays under osu!'s limit of 60 a minute. Finished posts
+- Requests to the osu! API are at least 1.5 seconds apart, which stays under the API's limit of 60 a minute. Finished posts
   aren't requested again.
 - The bot is made to run 24/7 on a small Ubuntu server with 1 GB of memory. It restarts by itself after a crash, and sends a
   message if it can't reach the forum.
+- Improved the code readability by separating and reviewing the functions into different files
 
-**Built with** JavaScript (Node.js), discord.js, the osu! API and Tesseract.
+Built with JavaScript (Node.js), discord.js, the osu! API and Tesseract.
 
 ## Credits
 
